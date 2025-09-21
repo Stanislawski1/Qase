@@ -26,7 +26,9 @@ public class ProjectPage {
     public ProjectPage createProject(String project) {
         $(byText(CREATE_NEW_PROJECT)).click();
         $(PROJECT_NAME).setValue(project);
-        $(byText(CREATE_NEW_PROJECT)).click();
+        $(byText("Create project")).click();
+        openPage();
+        deleteProject(project);
         return this;
     }
 
@@ -37,11 +39,6 @@ public class ProjectPage {
                 .click();
         $(REMOVE_BUTTON).click();
         $x(DELETE_PROJECT).click();
-        $x(MARK_IS_FAVORITE)
-                .sibling(1)
-                .find("Алиса")
-                .click();
-
         return this;
     }
 

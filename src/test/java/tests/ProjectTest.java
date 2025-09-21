@@ -5,10 +5,9 @@ import org.testng.annotations.Test;
 public class ProjectTest extends BaseTest {
 
     @Test
-    public void checkCreateProject() throws InterruptedException {
+    public void checkCreateProject() {
         loginStep.auth(user, password);
         projectStep.checkPositiveCreateOfProject("Stas");
-        Thread.sleep(2000);
     }
 
     @Test

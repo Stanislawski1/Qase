@@ -16,4 +16,5 @@ public class Elements {
     public static String REMOVE_BUTTON = "[data-testid=remove]";
     public static String DELETE_PROJECT = "//span[text()='Delete project']";
     public static String MARK_IS_FAVORITE = "//a[@tooltip-text='Mark as project favorite.']";
+    public static SelenideElement CREATE_PROJECT = $("//button[@type='submit']");
 }

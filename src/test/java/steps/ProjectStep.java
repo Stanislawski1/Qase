@@ -15,9 +15,9 @@ public class ProjectStep {
 
     public void checkPositiveCreateOfProject(String project) {
         projectPage.waitTillOpen()
-                .createProject(project);
-//                .openPage()
-//                .waitTillOpen();
+                .createProject(project)
+                .openPage()
+                .waitTillOpen();
     }
 
     public void checkOfDeletingTheProject(String project) {
