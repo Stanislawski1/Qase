@@ -6,13 +6,13 @@ public class ProjectTest extends BaseTest {
 
     @Test
     public void checkCreateProject() {
-        loginStep.auth();
-        projectStep.checkPositiveCreateOfProject();
+        loginStep.auth(user, password);
+        projectStep.checkPositiveCreateOfProject("Stas");
     }
 
     @Test
     public void checkDeletingProject() {
-        loginStep.auth();
-        projectStep.checkOfDeletingTheProject();
+        loginStep.auth(user, password);
+        projectStep.checkOfDeletingTheProject("Stas");
     }
 }

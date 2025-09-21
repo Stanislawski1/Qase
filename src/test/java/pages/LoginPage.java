@@ -12,8 +12,6 @@ public class LoginPage {
     private final String PASSWORD_FIELD = "[name='password']";
     private final String ERROR_MESSAGE = "//small";
 
-//    private final SelenideElement USER = $("[name=email]*");
-
     public LoginPage openPage() {
         open("/login");
         return this;
