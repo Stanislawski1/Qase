@@ -13,19 +13,16 @@ public class ProjectStep {
         projectPage = new ProjectPage();
     }
 
-    public void checkPositiveCreateOfProject() {
+    public void checkPositiveCreateOfProject(String project) {
         projectPage.waitTillOpen()
-                .createProject("Stas")
-                .openPage()
-                .waitTillOpen();
+                .createProject(project);
+//                .openPage()
+//                .waitTillOpen();
     }
 
-    public void checkOfDeletingTheProject() {
-        projectPage.waitTillOpen()
-                .createProject("Stas")
-                .openPage()
-                .waitTillOpen()
-                .deleteProject("Stas")
-                .checkOfDeleting("Stas");
+    public void checkOfDeletingTheProject(String project) {
+        checkPositiveCreateOfProject(project);
+                projectPage.deleteProject(project)
+                .checkOfDeleting(project);
     }
 }

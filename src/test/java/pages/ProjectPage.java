@@ -1,15 +1,15 @@
 package pages;
 
 import com.codeborne.selenide.SelenideElement;
+import dto.Elements;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static dto.Elements.*;
 
 public class ProjectPage {
-
-    protected SelenideElement logo = $x("//span[text()='Create new project']");
 
     public ProjectPage openPage() {
         open("/projects");
@@ -18,25 +18,30 @@ public class ProjectPage {
 
     public ProjectPage waitTillOpen() {
         logo.shouldBe(visible).shouldHave(
-                text("Create new project")
+                text(CREATE_NEW_PROJECT)
         );
         return this;
     }
 
     public ProjectPage createProject(String project) {
-        $(byText("Create new project")).click();
-        $("#project-name").setValue(project);
-        $(byText("Create project")).click();
+        $(byText(CREATE_NEW_PROJECT)).click();
+        $(PROJECT_NAME).setValue(project);
+        $(byText(CREATE_NEW_PROJECT)).click();
         return this;
     }
 
     public ProjectPage deleteProject(String project) {
         $(byText(project))
                 .ancestor("tr")
-                .find("button[aria-label='Open action menu']")
+                .find(OPEN_ACTION_MENU)
                 .click();
-        $("[data-testid=remove]").click();
-        $x("//span[text()='Delete project']").click();
+        $(REMOVE_BUTTON).click();
+        $x(DELETE_PROJECT).click();
+        $x(MARK_IS_FAVORITE)
+                .sibling(1)
+                .find("Алиса")
+                .click();
+
         return this;
     }
 

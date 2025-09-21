@@ -1,7 +1,10 @@
 package steps;
 
+import dto.Elements;
 import pages.LoginPage;
 import pages.ProjectPage;
+
+import static dto.Elements.ERROR_MESSAGE;
 
 public class LoginStep {
 
@@ -13,25 +16,25 @@ public class LoginStep {
         projectPage = new ProjectPage();
     }
 
-    public void auth() {
+    public void auth(String user, String password) {
         loginPage.openPage()
-                .login("stasgolovnev16@gmail.com", "Poolishukk12");
+                .login(user, password);
     }
 
-    public void checkNegativeLoginWithEmptyPassword() {
+    public void checkNegativeLoginWithEmptyPassword(String user, String password) {
         loginPage.openPage()
-                .login("stasgolovnev16@gmail.com", "");
-        loginPage.checkErrorMessage("This field is required");
+                .login(user, password);
+        loginPage.checkErrorMessage(ERROR_MESSAGE);
     }
 
-    public void checkNegativeLoginWithEmptyEmail() {
+    public void checkNegativeLoginWithEmptyEmail(String user, String password) {
         loginPage.openPage()
-                .login("", "Poolishukk12");
-        loginPage.checkErrorMessage("This field is required");
+                .login(user, password);
+        loginPage.checkErrorMessage(ERROR_MESSAGE);
     }
-    public void checkNegativeLoginWithTestCred() {
+    public void checkNegativeLoginWithTestCred(String user, String password) {
         loginPage.openPage()
-                .login("test", "test");
+                .login(user, password);
         loginPage.checkPopUpErrorMessage();
 
     }
